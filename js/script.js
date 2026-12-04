@@ -2,7 +2,7 @@
 const searchPages = [
   { title: "Home", url: "index.html", content: "Behavioural Research Foundation BRF Empowering Choices Through Research registered society Societies Registration Act 1860 excellence research education practical applications behavioural research vision mission objective consumer behaviour behavioural finance" },
   { title: "Announcements", url: "announcements.html", content: "Announcements Circulars Notices Student Internship Programme Applications National Workshop Behavioural Science Awards 2026 Nominations Call for Papers Journal Certification Programs" },
-  { title: "Archives", url: "archives.html", content: "Archives Historical Records Past Memorandums of Understanding MoUs Conferences Seminars Workshops Circulars Founding Resolutions 1860" },
+  { title: "Gallery", url: "gallery.html", content: "Gallery photos pictures images events conferences workshops seminars MoU signing ceremonies programmes Behavioural Research Foundation LinkedIn" },
   { title: "MoUs", url: "mous.html", content: "Memorandum of Understanding MoUs Tinsukia Commerce College K C Das Commerce College Digboi College Jagiroad College Doom Dooma College Dibrugarh University Gauhati University" },
   { title: "MoU - Tinsukia Commerce College", url: "mou-tinsukia-commerce-college.html", content: "Tinsukia Commerce College TCC Sripuria Tinsukia Assam Dibrugarh University autonomous NAAC A grade B Com BA commerce management" },
   { title: "MoU - K C Das Commerce College", url: "mou-kc-das-commerce-college.html", content: "K C Das Commerce College KCDCC Guwahati Assam Gauhati University provincialized UGC recognized AICTE approved ISO 9001:2015 NAAC B+ grade B Com M Com" },
@@ -87,6 +87,37 @@ document.addEventListener('DOMContentLoaded', () => {
           </a>
         `).join('');
       }
+    });
+  }
+  // Gallery Lightbox
+  const galleryLinks = [...document.querySelectorAll('.gallery-link')];
+  const lightbox = document.querySelector('.lightbox');
+  if (galleryLinks.length && lightbox) {
+    const lbImg = lightbox.querySelector('.lightbox-img');
+    const lbCount = lightbox.querySelector('.lightbox-count');
+    let current = 0;
+    const show = (i) => {
+      current = (i + galleryLinks.length) % galleryLinks.length;
+      lbImg.src = galleryLinks[current].getAttribute('href');
+      lbImg.alt = galleryLinks[current].querySelector('img').alt;
+      lbCount.textContent = (current + 1) + ' / ' + galleryLinks.length;
+    };
+    const close = () => { lightbox.classList.remove('active'); lightbox.setAttribute('aria-hidden', 'true'); };
+    galleryLinks.forEach((link, i) => link.addEventListener('click', (e) => {
+      e.preventDefault();
+      show(i);
+      lightbox.classList.add('active');
+      lightbox.setAttribute('aria-hidden', 'false');
+    }));
+    lightbox.querySelector('.lightbox-close').addEventListener('click', close);
+    lightbox.querySelector('.lightbox-prev').addEventListener('click', () => show(current - 1));
+    lightbox.querySelector('.lightbox-next').addEventListener('click', () => show(current + 1));
+    lightbox.addEventListener('click', (e) => { if (e.target === lightbox) close(); });
+    document.addEventListener('keydown', (e) => {
+      if (!lightbox.classList.contains('active')) return;
+      if (e.key === 'Escape') close();
+      if (e.key === 'ArrowLeft') show(current - 1);
+      if (e.key === 'ArrowRight') show(current + 1);
     });
   }
 });
