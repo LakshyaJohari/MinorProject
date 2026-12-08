@@ -16,7 +16,7 @@ const searchPages = [
   { title: "Journal", url: "journal.html", content: "Journal publication peer-reviewed behavioural research science papers articles" },
   { title: "Awards", url: "awards.html", content: "Awards Lifetime Achievement Awards Best Teacher Awards Distinguished Teacher Awards Best Teacher in Rural Area Distinguished Researchers Awards" },
   { title: "Certification", url: "certification.html", content: "Certification programs behavioural finance allied disciplines undergraduate postgraduates PhD scholars working professionals duration online offline certificate" },
-  { title: "List of Life Members", url: "list-of-life-members.html", content: "List of Life Members prestigious membership honour roll" },
+  { title: "List of Life Members", url: "list-of-life-members.html", content: "List of Life Members prestigious membership honour roll Amalesh Bhowal Ranjit Singh IIIT Allahabad Assam University University of Allahabad IIM Ahmedabad University of Delhi" },
   { title: "Membership", url: "membership.html", content: "Membership categories Annual Member 500 per annum Life Member 2500 one-time payment Honorary Member Institutional member" }
 ];
 
@@ -118,6 +118,24 @@ document.addEventListener('DOMContentLoaded', () => {
       if (e.key === 'Escape') close();
       if (e.key === 'ArrowLeft') show(current - 1);
       if (e.key === 'ArrowRight') show(current + 1);
+    });
+  }
+  // Life Members search
+  const memberSearch = document.querySelector('.member-search');
+  if (memberSearch) {
+    const rows = [...document.querySelectorAll('.member-table tbody tr')];
+    const count = document.querySelector('.member-count');
+    const empty = document.querySelector('.member-empty');
+    memberSearch.addEventListener('input', () => {
+      const q = memberSearch.value.toLowerCase().trim();
+      let shown = 0;
+      rows.forEach(r => {
+        const match = r.textContent.toLowerCase().includes(q);
+        r.hidden = !match;
+        if (match) shown++;
+      });
+      count.textContent = shown + (q ? ' of ' + rows.length : '') + ' members';
+      empty.hidden = shown !== 0;
     });
   }
 });
